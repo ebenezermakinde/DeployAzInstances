@@ -4,6 +4,10 @@ on:
   pull_request:
     types: [labeled]
 
+permissions:
+  id-token: write
+  contents: read
+
 env:
   IMAGE_REGISTRY_URL: ghcr.io
   DOCKER_IMAGE_NAME: ebenezermakinde-azure-ttt
@@ -41,6 +45,7 @@ jobs:
         with:
           name: webpack artifacts
           path: public
+          
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
